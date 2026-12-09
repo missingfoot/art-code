@@ -3,42 +3,47 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Painted in Code</title>
-<meta name="claude:search" content="A gallery website of four Romantic landscape paintings drawn entirely by code: a moonlit harbour with a turning windmill, a mountain peak at sunrise with drifting mist, a storm at sea with rolling waves, and an abbey at evening with birds. Each painting is built from layered canvas brushwork that shifts in parallax with the pointer and moves gently. Like a museum website with an animated painted hero.">
+<title>Painted in Layers</title>
+<meta name="claude:search" content="A gallery website of five paintings in the manner of old masters, a moonlit harbour after J.C. Dahl, an alpine sunrise after Bierstadt, a storm at sea after Aivazovsky, an abbey at evening after Thomas Cole and a Renaissance Madonna, each cut into layers that move in depth with the pointer. Ships rock, a dove floats, trees sway and water ripples. Like a museum website with a living 2.5D parallax painting as its hero.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,500;0,600;1,500&family=Spectral:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
 <style>
-/* VOICE occasion: a hushed museum of night and weather
-   IDEA a picture gallery whose paintings are alive: layered like a toy theatre, painted by script
-   PICTURE the moonlit harbour, full-bleed hero, layers drifting with the pointer
-   COLOUR deep museum-wall green, ivory text, gilt frames, the paintings carry the colour
+/* VOICE occasion: a hushed museum where the paintings breathe
+   IDEA a picture gallery whose canvases are cut apart like a toy theatre and set moving in depth
+   PICTURE the moonlit harbour, full-bleed hero, its ship and rowing boat lifted off the canvas
+   COLOUR deep museum-wall green, ivory text, gilt frames; the paintings carry the colour
    TYPE Cormorant display, Spectral text
-   LAYOUT hero scene full screen with title in its dark lower corner; then framed plates with museum labels, alternating sides; phone: stacked */
-:root{color-scheme:dark;--wall:#16201b;--wall2:#101813;--ink:#efe7d4;--mute:#b3ab96;--gilt:#b99a5b}
+   LAYOUT hero full screen, title in its dark lower corner; framed plates with museum labels alternating sides; phone stacks */
+:root{color-scheme:dark;--wall:#16201b;--ink:#efe7d4;--mute:#b3ab96;--gilt:#b99a5b}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
 body{background:var(--wall);color:var(--ink);font:17px/1.6 Spectral,Georgia,serif;overflow-x:clip}
-canvas{display:block;width:100%;height:100%}
-.hero{position:relative;height:100svh;min-height:520px;overflow:hidden;background:#0b0f16}
-.hero canvas{position:absolute;inset:0}
-.hero .t{position:absolute;left:max(5vw,20px);bottom:clamp(28px,7vh,80px);max-width:640px;z-index:2;text-shadow:0 2px 24px #000}
+.view{position:relative;overflow:hidden;background:#0d1014}
+.stage{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);opacity:0;transition:opacity 1.2s}
+.ready .stage{opacity:1}
+.stage canvas,.stage>img.bg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.stage .sp{position:absolute;display:block;will-change:transform;pointer-events:none;user-select:none}
+.load{position:absolute;inset:0;display:grid;place-items:center;color:#cfc6ae;font-style:italic;font-size:15px;transition:opacity .8s}
+.ready .load{opacity:0;pointer-events:none}
+.hero{height:100svh;min-height:520px}
+.hero .t{position:absolute;left:max(5vw,20px);bottom:clamp(28px,7vh,80px);max-width:640px;z-index:3;text-shadow:0 2px 24px #000}
 h1{font:500 clamp(46px,8vw,104px)/.95 Cormorant,Georgia,serif;letter-spacing:-.02em;margin:0 0 14px}
-.hero p{margin:0;max-width:30em;color:#ddd4bd;font-size:clamp(16px,1.6vw,19px)}
-.hero .lab{position:absolute;right:max(5vw,20px);bottom:clamp(28px,7vh,80px);z-index:2;text-align:right;font-size:14px;color:#cfc6ae;line-height:1.45;text-shadow:0 1px 12px #000}
+.hero p{margin:0;max-width:30em;color:#e3dac4;font-size:clamp(16px,1.6vw,19px)}
+.hero .lab{position:absolute;right:max(5vw,20px);bottom:clamp(28px,7vh,80px);z-index:3;text-align:right;font-size:14px;color:#d6cdb5;line-height:1.45;text-shadow:0 1px 12px #000}
 .hero .lab i{display:block;font-family:Cormorant,serif;font-size:20px;color:var(--ink)}
-.hero:after{content:"";position:absolute;inset:auto 0 0 0;height:45%;background:linear-gradient(transparent,#0a0d10cc);pointer-events:none;z-index:1}
+.hero:after{content:"";position:absolute;inset:auto 0 0 0;height:50%;background:linear-gradient(transparent,#07090bd9);pointer-events:none;z-index:2}
 main{padding:clamp(48px,8vw,120px) max(5vw,16px);max-width:1320px;margin:0 auto}
 .intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:end;margin-bottom:clamp(48px,7vw,100px)}
 h2{font:500 clamp(32px,4vw,50px)/1.05 Cormorant,serif;letter-spacing:-.02em;margin:0;text-wrap:balance}
 .intro p{margin:0;color:var(--mute);max-width:34em}
 .plate{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center;margin-bottom:clamp(64px,9vw,140px)}
+.plate.tall{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
 .plate.flip{grid-template-columns:minmax(0,1fr) minmax(0,1.7fr)}
+.plate.tall.flip{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}
 .plate.flip .frame{order:2}
 .frame{position:relative;padding:clamp(10px,1.4vw,20px);background:linear-gradient(135deg,#d9bd7c,#8a6a32 30%,#e3c98e 52%,#7a5a28 75%,#c9a866);box-shadow:0 30px 60px #0009,inset 0 0 0 2px #5c4320,inset 0 0 0 5px #e9d29b55}
-.frame .in{position:relative;box-shadow:inset 0 0 0 3px #2a1d0c,0 0 0 1px #3d2b12;overflow:hidden;background:#111}
-.frame .in>canvas{position:absolute;inset:0}
-.frame .in:after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 40px #0008;pointer-events:none}
-.a45{aspect-ratio:4/5}.a32{aspect-ratio:3/2}
+.frame .view{box-shadow:inset 0 0 0 3px #2a1d0c}
+.frame .view:after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 36px #000a;pointer-events:none;z-index:2}
 .card{border-top:1px solid #ffffff22;padding-top:18px}
 .card .no{font:500 15px Spectral,serif;color:var(--gilt)}
 .card h3{font:500 clamp(28px,3vw,38px)/1.08 Cormorant,serif;margin:4px 0 6px;letter-spacing:-.01em}
@@ -46,223 +51,115 @@ h2{font:500 clamp(32px,4vw,50px)/1.05 Cormorant,serif;letter-spacing:-.02em;marg
 .card p{margin:0 0 12px;max-width:30em}
 .card dl{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;margin:16px 0 0;font-size:15px;color:var(--mute)}
 .card dt{color:var(--ink)}.card dd{margin:0}
-footer{border-top:1px solid #ffffff1c;padding:40px max(5vw,16px) 60px;color:var(--mute);font-size:15px;display:flex;flex-wrap:wrap;gap:12px 40px;justify-content:space-between;max-width:1320px;margin:0 auto}
+.how{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;border-top:1px solid #ffffff22;padding-top:28px}
+.how b{display:block;font:500 22px Cormorant,serif;color:var(--ink)}
+.how span{color:var(--mute);font-size:15px}
+footer{border-top:1px solid #ffffff1c;padding:40px max(5vw,16px) 60px;color:var(--mute);font-size:15px;max-width:1320px;margin:0 auto}
 .still{position:fixed;right:16px;bottom:16px;z-index:5;font:15px Spectral,serif;color:var(--ink);background:#0d1310e6;border:1px solid #ffffff33;border-radius:999px;padding:10px 18px;min-height:44px;cursor:pointer}
 .still:focus-visible{outline:2px solid var(--gilt);outline-offset:2px}
-@media(max-width:820px){.intro,.plate,.plate.flip{grid-template-columns:minmax(0,1fr)}.plate.flip .frame{order:0}.hero .lab{display:none}}
+@media(max-width:820px){.intro,.plate,.plate.flip,.plate.tall,.plate.tall.flip{grid-template-columns:minmax(0,1fr)}.plate.flip .frame{order:0}.hero .lab{display:none}.how{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
 <body>
-<header class="hero" id="hero">
-  <canvas id="c0" aria-label="A painted harbour by moonlight: ships and a church spire in silhouette, a windmill turning on the right bank, a rowing boat in the foreground and the moon's path shimmering on the water"></canvas>
+<header class="view hero" id="v-harbour" data-k="harbour" data-fit="cover" aria-label="A moonlit harbour painted in the manner of J.C. Dahl: tall ships at anchor, a church spire and windmill on the skyline, the moon's path on the water and a rowing boat with a lantern in the foreground">
+  <div class="load">Hanging the painting…</div>
   <div class="t">
-    <h1>Painted in&nbsp;Code</h1>
-    <p>Four Romantic landscapes drawn entirely by script, stroke by stroke, in layers that drift as you look into them. Move your pointer across the picture.</p>
+    <h1>Painted in&nbsp;Layers</h1>
+    <p>Five paintings in the manner of the old masters, cut apart like a toy theatre and set gently moving. Move your pointer and the canvas opens in depth.</p>
   </div>
-  <div class="lab"><i>Harbour by Moonlight</i>after J.C. Dahl, 1846<br>Code on canvas, 2026</div>
+  <div class="lab"><i>Harbour by Moonlight</i>in the manner of J.C. Dahl, 1846<br>Ship and boat on their own layers</div>
 </header>
 <main>
   <section class="intro">
-    <h2>A small museum where nothing hangs still</h2>
-    <p>Every picture here is generated when the page opens: noise fields become clouds, thousands of short strokes give the paint its grain, and each scene is cut into planes like a toy theatre. The nearer a plane, the further it moves.</p>
+    <h2>Each picture is a stack of planes, not a flat image</h2>
+    <p>Every canvas was painted by an image model in a period style, then taken apart: ships, figures and trees lifted onto their own layers, the background repainted behind them, and a depth map made so the land itself recedes as you look around it.</p>
   </section>
-  <article class="plate">
-    <div class="frame"><div class="in a45"><canvas id="c1" aria-label="A mountain peak lit pink at sunrise above drifting mist, dark pines in the foreground"></canvas></div></div>
-    <div class="card"><div class="no">Plate II</div><h3>Sunrise on the Peak</h3><p class="after">after Albert Bierstadt, Sunrise on the Matterhorn, after 1875</p>
-      <p>First light catches only the summit. Two banks of mist slide through the valley at different speeds while the pines stay close and dark.</p>
-      <dl><dt>Planes</dt><dd>7, from sky to foreground pines</dd><dt>Moving</dt><dd>Mist banks, light on the summit</dd></dl></div>
+  <article class="plate tall">
+    <div class="frame"><div class="view" id="v-peak" data-k="peak" aria-label="An alpine peak glowing pink at sunrise above a valley of mist, dark firs and a boulder in the foreground"><div class="load">Hanging the painting…</div></div></div>
+    <div class="card"><div class="no">Plate II</div><h3>Sunrise on the Peak</h3><p class="after">in the manner of Albert Bierstadt, Sunrise on the Matterhorn, after 1875</p>
+      <p>The summit takes the first light while mist moves through the valley. The firs and the lit boulder sit far in front, so they swing widest as you look around them.</p>
+      <dl><dt>Layers</dt><dd>Peak, firs and slope, boulder, misty valley</dd><dt>Moving</dt><dd>Mist, firs in the wind</dd></dl></div>
   </article>
   <article class="plate flip">
-    <div class="frame"><div class="in a32"><canvas id="c2" aria-label="A storm at sea: heavy clouds with a break of pale light, green waves rolling, a sailing ship rocking on the swell"></canvas></div></div>
-    <div class="card"><div class="no">Plate III</div><h3>The Storm</h3><p class="after">after Ivan Aivazovsky and the Romantic marine painters</p>
-      <p>A break in the clouds lights the far sea. Three ranks of waves rise and fall out of step, and the ship rolls with the middle one.</p>
-      <dl><dt>Planes</dt><dd>6, with three wave bands</dd><dt>Moving</dt><dd>Swell, ship, spray</dd></dl></div>
+    <div class="frame"><div class="view" id="v-storm" data-k="storm" aria-label="A storm at sea: a great green wave, a three-masted ship heeling under a sun breaking through dark clouds"><div class="load">Hanging the painting…</div></div></div>
+    <div class="card"><div class="no">Plate III</div><h3>The Great Wave</h3><p class="after">in the manner of Ivan Aivazovsky, 1850</p>
+      <p>Light passes through the crest of the great wave. The ship rolls on the swell, the sea surface heaves and a bank of cloud slides across the sun.</p>
+      <dl><dt>Layers</dt><dd>Ship, cloud bank, sun, sea and sky</dd><dt>Moving</dt><dd>Swell, ship, cloud, sunlight</dd></dl></div>
   </article>
   <article class="plate">
-    <div class="frame"><div class="in a32"><canvas id="c3" aria-label="An abbey with Gothic spires at evening, golden sky, autumn trees framing the view, birds crossing and a river in the foreground"></canvas></div></div>
-    <div class="card"><div class="no">Plate IV</div><h3>Evening at the Abbey</h3><p class="after">after Thomas Cole, The Return, 1837</p>
-      <p>Low sun behind the far hills, the abbey windows glowing, autumn trees framing the view as Cole liked to, and rooks heading home.</p>
-      <dl><dt>Planes</dt><dd>7, mountains to meadow</dd><dt>Moving</dt><dd>Birds, glints on the river, window light</dd></dl></div>
+    <div class="frame"><div class="view" id="v-abbey" data-k="abbey" aria-label="A Gothic cathedral among autumn trees at sunset, a knight on a white horse and monks on the path, goats in the grass"><div class="load">Hanging the painting…</div></div></div>
+    <div class="card"><div class="no">Plate IV</div><h3>The Return</h3><p class="after">in the manner of Thomas Cole, The Departure and The Return, 1837</p>
+      <p>A knight rides home at sunset past the abbey, a goat lifts its head, and the great oak frames the valley in Cole's way.</p>
+      <dl><dt>Layers</dt><dd>Cathedral, knight, goat, landscape</dd><dt>Moving</dt><dd>Knight, goat, evening sky</dd></dl></div>
   </article>
+  <article class="plate tall flip">
+    <div class="frame"><div class="view" id="v-madonna" data-k="madonna" aria-label="The Virgin in prayer in a blue mantle before an Umbrian landscape, white lilies in a vase and a white dove in the sky"><div class="load">Hanging the painting…</div></div></div>
+    <div class="card"><div class="no">Plate V</div><h3>Virgin in Prayer</h3><p class="after">in the manner of Raphael and Sassoferrato</p>
+      <p>Ultramarine mantle, lowered eyes, the Umbrian distance going pale and blue. The figure stands well forward of the landscape, and the dove, sign of the Holy Spirit, hovers above.</p>
+      <dl><dt>Layers</dt><dd>Figure, dove, landscape with lilies</dd><dt>Moving</dt><dd>Dove, breath, clouds</dd></dl></div>
+  </article>
+  <section class="how" aria-label="How the paintings were made">
+    <div><b>1. Paint</b><span>Each scene generated with FLUX.2 from a period-style prompt.</span></div>
+    <div><b>2. Separate</b><span>Qwen-Image-Layered lifts ships, figures and trees onto their own layers and repaints behind them.</span></div>
+    <div><b>3. Measure depth</b><span>Depth Anything maps how far away each part of the background is.</span></div>
+    <div><b>4. Stage</b><span>A WebGL shader shifts the background by its depth; the layers ride on top and move.</span></div>
+  </section>
 </main>
-<footer><span>Painted in Code. Scenes are studies after nineteenth-century paintings, not copies.</span><span>Every stroke drawn in the browser when you open the page.</span></footer>
+<footer>Painted in Layers. All five pictures are new images made in historical styles, not reproductions of real paintings.</footer>
 <button class="still" id="still" aria-pressed="false">Pause motion</button>
 <script>
 {
-/* ---------- noise & colour ---------- */
-const hash=(x,y,s)=>{let h=(Math.imul(x,374761393)+Math.imul(y,668265263)+Math.imul(s,982451653))|0;h=Math.imul(h^(h>>>13),1274126177);return((h^(h>>>16))>>>0)/4294967296};
-const vn=(x,y,s)=>{const xi=Math.floor(x),yi=Math.floor(y),xf=x-xi,yf=y-yi,u=xf*xf*(3-2*xf),v=yf*yf*(3-2*yf),a=hash(xi,yi,s),b=hash(xi+1,yi,s),c=hash(xi,yi+1,s),d=hash(xi+1,yi+1,s);return a+(b-a)*u+(c-a)*v+(a-b-c+d)*u*v};
-const fbm=(x,y,s,o=5)=>{let t=0,a=.5,f=1;for(let i=0;i<o;i++){t+=a*vn(x*f,y*f,s+i*31);f*=2.03;a*=.5}return t};
-const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
-const mix=(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t];
-const cl=v=>v<0?0:v>1?1:v;
-const sm=(a,b,v)=>{const t=cl((v-a)/(b-a));return t*t*(3-2*t)};
-const css=(c,a=1)=>`rgba(${c[0]|0},${c[1]|0},${c[2]|0},${a})`;
-const grad=(st,v)=>{for(let i=1;i<st.length;i++)if(v<=st[i][0]){const t=(v-st[i-1][0])/(st[i][0]-st[i-1][0]||1);return mix(st[i-1][1],st[i][1],cl(t))}return st[st.length-1][1].slice()};
-const RNG=s=>()=>(s=s*16807%2147483647)/2147483647;
-const mk=(w,h)=>{const c=document.createElement('canvas');c.width=Math.max(1,Math.ceil(w));c.height=Math.max(1,Math.ceil(h));return[c,c.getContext('2d')]};
-/* ---------- painting tools ---------- */
-// sky + clouds + optional mirrored water, computed at low res then brushed over
-function sky(ctx,w,h,o){
-  const k=.32,sw=Math.ceil(w*k),sh=Math.ceil(h*k),[c,x]=mk(sw,sh),id=x.createImageData(sw,sh),D=id.data;
-  const st=o.stops.map(([p,q])=>[p,rgb(q)]),lit=rgb(o.lit),shd=rgb(o.shade),glow=rgb(o.glow),lx=o.light[0]*sw,ly=o.light[1]*sh,gr=o.glowR*sw;
-  const px=(u,v)=>{let col=grad(st,v);const b=o.band(v);
-    const L=Math.hypot(lx-u*sw,ly-v*sh)+1;
-    if(b>0){const nx=u*o.sx,ny=v*o.sy,d=fbm(nx,ny,o.seed)*b,cv=sm(o.thr,o.thr+o.soft,d);
-      if(cv>0){const dx=(lx-u*sw)/L,dy=(ly-v*sh)/L,d2=fbm(nx+dx*.05*o.sx,ny+dy*.05*o.sy,o.seed)*b;
-        const l=cl((d-d2)*7+.3+Math.exp(-L/gr)*.7);col=mix(col,mix(shd,lit,l),cv*o.amt)}}
-    return mix(col,glow,Math.exp(-((L/gr)**2))*o.glowA)};
-  for(let j=0;j<sh;j++){const v=j/sh;
-    for(let i=0;i<sw;i++){const u=i/sw;let col;
-      if(o.water&&v>o.water.hz){const dv=v-o.water.hz,ru=u+(fbm(u*3,v*60,o.seed+9,3)-.5)*.03;col=mix(px(ru,o.water.hz-dv*1.4),rgb(o.water.deep),cl(.35+dv*2.2)*o.water.dark)}
-      else col=px(u,v);
-      const p=(j*sw+i)*4;D[p]=col[0];D[p+1]=col[1];D[p+2]=col[2];D[p+3]=255}}
-  x.putImageData(id,0,0);ctx.imageSmoothingQuality='high';ctx.drawImage(c,0,0,w,h);
-  // brushwork: short strokes sampled from the underpainting
-  const r=RNG(o.seed*7+3),n=Math.round(w*h/520);ctx.lineCap='round';
-  for(let i=0;i<n;i++){const X=r()*w,Y=r()*h,p=((Math.min(sh-1,Y*k|0))*sw+Math.min(sw-1,X*k|0))*4,j=(r()-.5)*16;
-    const water=o.water&&Y/h>o.water.hz,len=(water?.02:.012)*w*(.4+r()),an=(water?0:(fbm(X/w*3,Y/h*3,o.seed+5)-.5)*.9)+(r()-.5)*.25;
-    ctx.strokeStyle=`rgba(${D[p]+j|0},${D[p+1]+j|0},${D[p+2]+j|0},${.22+r()*.25})`;ctx.lineWidth=w*(.002+r()*.003);
-    ctx.beginPath();ctx.moveTo(X-Math.cos(an)*len/2,Y-Math.sin(an)*len/2);ctx.lineTo(X+Math.cos(an)*len/2,Y+Math.sin(an)*len/2);ctx.stroke()}
-}
-// transparent drifting cloud/mist strip
-function wisps(w,h,o){const k=.3,sw=Math.ceil(w*k),sh=Math.ceil(h*k),[c,x]=mk(sw,sh),id=x.createImageData(sw,sh),D=id.data,col=rgb(o.col),col2=rgb(o.col2||o.col);
-  for(let j=0;j<sh;j++){const v=j/sh,b=o.band(v);for(let i=0;i<sw;i++){const u=i/sw,uu=Math.min(u,1-u)*2;// tileable via mirror
-    const d=fbm(uu*o.sx,v*o.sy,o.seed)*b,a=sm(o.thr,o.thr+o.soft,d)*o.a,cc=mix(col2,col,cl((1-v)*1.2)),p=(j*sw+i)*4;D[p]=cc[0];D[p+1]=cc[1];D[p+2]=cc[2];D[p+3]=a*255}}
-  x.putImageData(id,0,0);const[C,X]=mk(w,h);X.imageSmoothingQuality='high';X.drawImage(c,0,0,w,h);return C}
-// a jagged ridge filled to the bottom
-function ridge(ctx,w,h,y,amp,seed,fill,freq=3,peaks=0){ctx.beginPath();ctx.moveTo(0,h);for(let x=0;x<=w;x+=w/220){const u=x/w;let n=fbm(u*freq,seed*.37,seed,5)-.5;if(peaks)n-=Math.abs(fbm(u*freq*2.5,1,seed+4,3)-.5)*peaks;ctx.lineTo(x,y+n*amp)}ctx.lineTo(w,h);ctx.closePath();ctx.fillStyle=fill;ctx.fill()}
-// scumbled strokes clipped to current path area colours
-function scumble(ctx,r,x0,y0,x1,y1,cols,n,len,lw,an=0,spread=.5){ctx.lineCap='round';for(let i=0;i<n;i++){const X=x0+r()*(x1-x0),Y=y0+r()*(y1-y0),a=an+(r()-.5)*spread,L=len*(.4+r());ctx.strokeStyle=cols[r()*cols.length|0];ctx.globalAlpha=.1+r()*.22;ctx.lineWidth=lw*(.5+r());ctx.beginPath();ctx.moveTo(X,Y);ctx.lineTo(X+Math.cos(a)*L,Y+Math.sin(a)*L);ctx.stroke()}ctx.globalAlpha=1}
-function pine(ctx,r,x,y,h,col,lean=0){ctx.fillStyle=col;ctx.strokeStyle=col;ctx.lineWidth=h*.012;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+lean*h,y-h);ctx.stroke();
-  ctx.lineCap='round';const tiers=22+r()*10|0;for(let i=0;i<tiers;i++){const f=i/tiers,yy=y-h*(.1+f*.9),xx=x+lean*h*(.1+f*.9),L=h*(.04+.2*(1-f)**1.3)*(.5+r()*.8);
-    for(const s of[-1,1]){if(r()<.18)continue;for(let k=0;k<5;k++){const l=L*(.5+r()*.6),dr=h*(.02+r()*.03);ctx.lineWidth=h*(.006+r()*.008);ctx.beginPath();ctx.moveTo(xx,yy+k*h*.004);ctx.quadraticCurveTo(xx+s*l*.6,yy-h*.005+k*h*.004,xx+s*l,yy+dr+k*h*.004);ctx.stroke()}}}}
-function leafy(ctx,r,x,y,w,h,cols,n=260){n*=3;for(let i=0;i<n;i++){const a=r()*Math.PI*2,d=Math.sqrt(r()),X=x+Math.cos(a)*d*w/2,Y=y+Math.sin(a)*d*h/2,s=w*(.008+r()*.022);ctx.fillStyle=cols[r()*cols.length|0];ctx.globalAlpha=.6+r()*.4;ctx.beginPath();ctx.ellipse(X,Y,s,s*(.6+r()*.4),r()*3,0,7);ctx.fill()}ctx.globalAlpha=1}
-function ship(ctx,x,y,s,col,r){ctx.fillStyle=col;ctx.strokeStyle=col;ctx.beginPath();ctx.moveTo(x-s*.5,y-s*.08);ctx.lineTo(x+s*.55,y-s*.1);ctx.lineTo(x+s*.42,y+s*.04);ctx.lineTo(x-s*.42,y+s*.04);ctx.closePath();ctx.fill();
-  const masts=[[-.25,.95],[.05,1.15],[.32,.8]];ctx.lineWidth=s*.014;for(const[m,hh]of masts){const mx=x+m*s;ctx.beginPath();ctx.moveTo(mx,y-s*.08);ctx.lineTo(mx,y-s*hh);ctx.stroke();
-    for(let k=1;k<4;k++){const yy=y-s*hh*(.35+k*.17),yw=s*(.2-k*.04);ctx.lineWidth=s*.009;ctx.beginPath();ctx.moveTo(mx-yw,yy);ctx.lineTo(mx+yw,yy);ctx.stroke();ctx.globalAlpha=.75;ctx.beginPath();ctx.ellipse(mx,yy+s*.025,yw*.9,s*.022,0,0,Math.PI);ctx.fill();ctx.globalAlpha=1}}
-  ctx.lineWidth=s*.004;ctx.globalAlpha=.6;ctx.beginPath();ctx.moveTo(x-s*.5,y-s*.08);ctx.lineTo(x-s*.25,y-s*.95);ctx.lineTo(x+s*.05,y-s*1.15);ctx.lineTo(x+s*.32,y-s*.8);ctx.lineTo(x+s*.6,y-s*.12);ctx.stroke();ctx.globalAlpha=1}
-const birdPath=(ctx,x,y,s,f)=>{ctx.beginPath();ctx.moveTo(x-s,y-s*.3*f);ctx.quadraticCurveTo(x-s*.4,y-s*.5*f,x,y);ctx.quadraticCurveTo(x+s*.4,y-s*.5*f,x+s,y-s*.3*f);ctx.stroke()};
-/* ---------- varnish, weave & craquelure overlay ---------- */
-function varnish(w,h,seed,tone){const[c,x]=mk(w,h),r=RNG(seed);x.fillStyle=tone;x.fillRect(0,0,w,h);
-  const g=x.createRadialGradient(w/2,h*.45,Math.min(w,h)*.25,w/2,h/2,Math.max(w,h)*.75);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(10,6,2,.55)');x.fillStyle=g;x.fillRect(0,0,w,h);
-  x.globalAlpha=.05;x.strokeStyle='#000';x.lineWidth=1;for(let i=0;i<w;i+=3){x.beginPath();x.moveTo(i,0);x.lineTo(i,h);x.stroke()}for(let j=0;j<h;j+=3){x.beginPath();x.moveTo(0,j);x.lineTo(w,j);x.stroke()}
-  x.globalAlpha=.09;x.strokeStyle='#1a1208';x.lineWidth=.8;const n=Math.round(w*h/9000);for(let i=0;i<n;i++){let X=r()*w,Y=r()*h,a=r()*7;x.beginPath();x.moveTo(X,Y);for(let k=0;k<6;k++){a+=(r()-.5)*1.6;X+=Math.cos(a)*w*.012;Y+=Math.sin(a)*w*.012;x.lineTo(X,Y)}x.stroke()}
-  x.globalAlpha=1;return c}
-/* ---------- scenes: each returns plates in back-to-front order ---------- */
-// plate: {d:depth, c:canvas} or {d, f:(ctx,t,W,H)=>{}}; layer canvases are W x H including parallax margin
-const SCENES=[
-// 0 Harbour by moonlight
-(W,H,s)=>{const r=RNG(11),P=[],hz=.66,mx=.6;
-  const[a,A]=mk(W,H);sky(A,W,H,{seed:3,stops:[[0,'#0a0e15'],[.3,'#18212b'],[.55,'#3b4040'],[.64,'#8f8763'],[.67,'#6d6a55']],band:v=>v<.62?sm(.05,.22,v)*(1-sm(.5,.62,v)):0,sx:2.6,sy:9,thr:.42,soft:.28,lit:'#e1d6a8',shade:'#1d242b',amt:.92,light:[mx,.61],glow:'#f3e2a6',glowR:.2,glowA:.55,water:{hz,deep:'#090c10',dark:.7}});
-  const mg=A.createRadialGradient(mx*W,.61*H,0,mx*W,.61*H,W*.06);mg.addColorStop(0,'#fff6cf');mg.addColorStop(.32,'#f5e4a8');mg.addColorStop(.36,'rgba(245,228,168,.35)');mg.addColorStop(1,'rgba(245,228,168,0)');A.fillStyle=mg;A.fillRect(0,0,W,H);
-  P.push({d:.06,c:a});
-  P.push({d:.1,f:(ctx,t)=>{for(let i=0;i<34;i++){const f=i/34,y=hz*H+H*.004+f**1.5*H*.2,wd=W*(.006+.05*f),x=mx*W+Math.sin(t*1.1+i*2.3)*W*.008*(1+f*2);ctx.fillStyle=`rgba(246,230,176,${(.15+.45*Math.sin(t*1.7+i*1.9)**2)*(1-f*.6)})`;ctx.fillRect(x-wd/2,y,wd,H*.0025)}}});
-  const wc=wisps(W*2,H,{seed:21,band:v=>sm(.08,.25,v)*(1-sm(.45,.6,v)),sx:7,sy:14,thr:.5,soft:.2,a:.55,col:'#c9c09a',col2:'#2a3036'});
-  P.push({d:.12,f:(ctx,t)=>{const o=(t*W*.006)%(W*2);ctx.drawImage(wc,-o,0);ctx.drawImage(wc,W*2-o,0)}});
-  const[b,B]=mk(W,H),[sl,S]=mk(W,H),col='#0b0e11',y0=hz*H;
-  S.fillStyle=col;let x=W*.02;while(x<W*.56){const bw=W*(.015+r()*.03),bh=H*(.008+r()*.03);S.fillRect(x,y0-bh,bw,bh+2);if(r()<.5){S.beginPath();S.moveTo(x,y0-bh);S.lineTo(x+bw/2,y0-bh-H*.015);S.lineTo(x+bw,y0-bh);S.fill()}x+=bw}
-  S.fillRect(W*.205,y0-H*.08,W*.03,H*.08);S.beginPath();S.moveTo(W*.205,y0-H*.08);S.lineTo(W*.22,y0-H*.21);S.lineTo(W*.235,y0-H*.08);S.fill();S.fillRect(W*.3,y0-H*.075,W*.035,H*.075);
-  for(let i=0;i<5;i++)ship(S,W*(.38+i*.045),y0+H*.004,H*(.08+r()*.05),col,r);
-  B.drawImage(sl,0,0);B.save();B.globalAlpha=.4;B.translate(0,y0*2+H*.006);B.scale(1,-1);B.filter='blur(2px)';B.drawImage(sl,0,0);B.restore();B.fillStyle=col;B.fillRect(W*.02,y0-1,W*.55,H*.004);
-  P.push({d:.16,c:b});
-  const[c,C]=mk(W,H);C.fillStyle='#07090a';C.beginPath();C.moveTo(W*.6,y0+H*.01);for(let xx=W*.6;xx<=W;xx+=W/80)C.lineTo(xx,y0-H*.012-sm(.6,1,xx/W)*H*.05-fbm(xx/W*9,2,7,3)*H*.04);C.lineTo(W,y0+H*.03);C.closePath();C.fill();
-  leafy(C,r,W*.9,y0-H*.08,W*.2,H*.12,['#07090a','#0c100e','#111613'],220);leafy(C,r,W*.68,y0-H*.03,W*.08,H*.05,['#07090a','#0d110f'],80);
-  const wx=W*.8;C.fillStyle='#0a0c0d';C.beginPath();C.moveTo(wx-W*.03,y0-H*.04);C.lineTo(wx-W*.018,y0-H*.2);C.lineTo(wx+W*.018,y0-H*.2);C.lineTo(wx+W*.03,y0-H*.04);C.fill();C.beginPath();C.ellipse(wx,y0-H*.2,W*.021,H*.025,0,Math.PI,0);C.fill();
-  C.save();C.globalAlpha=.35;C.translate(0,y0*2+H*.02);C.scale(1,-1);C.filter='blur(3px)';C.drawImage(c,0,0);C.restore();
-  P.push({d:.34,c:c});
-  P.push({d:.34,f:(ctx,t)=>{const hx=wx,hy=y0-H*.205,L=H*.15;ctx.strokeStyle='#0b0d0e';ctx.fillStyle='#0b0d0e';for(let i=0;i<4;i++){const a=t*.18+i*Math.PI/2,ex=hx+Math.cos(a)*L,ey=hy+Math.sin(a)*L;ctx.lineWidth=W*.0025;ctx.beginPath();ctx.moveTo(hx,hy);ctx.lineTo(ex,ey);ctx.stroke();
-    const nx=-Math.sin(a),ny=Math.cos(a);ctx.globalAlpha=.85;ctx.beginPath();ctx.moveTo(hx+Math.cos(a)*L*.25,hy+Math.sin(a)*L*.25);ctx.lineTo(ex,ey);ctx.lineTo(ex+nx*L*.17,ey+ny*L*.17);ctx.lineTo(hx+Math.cos(a)*L*.25+nx*L*.12,hy+Math.sin(a)*L*.25+ny*L*.12);ctx.fill();ctx.globalAlpha=1}}});
-  const[e,E]=mk(W,H);ship(E,W*.12,H*.72,H*.24,'#06080a',r);
-  E.save();E.globalAlpha=.25;E.translate(0,H*.72*2+H*.01);E.scale(1,-1);E.filter='blur(3px)';E.drawImage(e,0,0);E.restore();P.push({d:.55,c:e});
-  P.push({d:.8,f:(ctx,t)=>{const bx=W*.36,by=H*.83+Math.sin(t*.9)*H*.004,s=H*.07;ctx.save();ctx.translate(bx,by);ctx.rotate(Math.sin(t*.7)*.03);ctx.fillStyle='#050607';ctx.beginPath();ctx.moveTo(-s*1.2,-s*.12);ctx.quadraticCurveTo(0,s*.25,s*1.3,-s*.2);ctx.lineTo(s*1.1,0);ctx.quadraticCurveTo(0,s*.3,-s,0);ctx.fill();
-    ctx.fillRect(-s*.12,-s*.75,s*.26,s*.65);ctx.beginPath();ctx.arc(0,-s*.85,s*.13,0,7);ctx.fill();ctx.lineWidth=s*.05;ctx.strokeStyle='#050607';const oa=Math.sin(t*1.4)*.35;ctx.beginPath();ctx.moveTo(0,-s*.45);ctx.lineTo(-Math.cos(.5+oa)*s*1.6,-s*.45+Math.sin(.5+oa)*s*1.1);ctx.stroke();ctx.restore();
-    ctx.fillStyle='rgba(240,225,170,.18)';ctx.fillRect(bx-s,by+s*.2,s*2,H*.002)}});
-  return{plates:P,tone:'rgba(60,45,15,.12)'}},
-// 1 Sunrise on the peak
-(W,H)=>{const r=RNG(5),P=[];
-  const[a,A]=mk(W,H);sky(A,W,H,{seed:8,stops:[[0,'#4e4f6f'],[.35,'#9a7f98'],[.62,'#dcb0a6'],[1,'#c99a97']],band:v=>sm(.02,.15,v)*(1-sm(.55,.8,v)),sx:3,sy:5,thr:.47,soft:.3,lit:'#ffd8c6',shade:'#76687f',amt:.85,light:[.62,.1],glow:'#ffe0c8',glowR:.55,glowA:.3});P.push({d:.05,c:a});
-  const[b,B]=mk(W,H),top=[.6*W,.14*H],Lb=[.24*W,.66*H],Rb=[.98*W,.58*H],mid=[.64*W,.7*H];
-  const edge=(p,q,n,amp,sd)=>{const pts=[];for(let i=0;i<=n;i++){const t=i/n,j=(fbm(t*6,sd,sd,4)-.5)*amp*Math.sin(t*Math.PI);pts.push([p[0]+(q[0]-p[0])*t+j,p[1]+(q[1]-p[1])*t+j*.3])}return pts};
-  const ridgeL=edge(top,Lb,60,W*.07,3),ridgeR=edge(top,Rb,60,W*.05,6),spine=edge(top,mid,40,W*.04,9);
-  const face=(pts,g)=>{B.beginPath();B.moveTo(...pts[0]);pts.forEach(p=>B.lineTo(...p));B.closePath();B.fillStyle=g;B.fill()};
-  let g=B.createLinearGradient(0,top[1],0,mid[1]);g.addColorStop(0,'#ffd7c0');g.addColorStop(.35,'#f0a594');g.addColorStop(1,'rgba(190,140,150,.0)');face([...ridgeL,...spine.slice().reverse()],g);
-  g=B.createLinearGradient(0,top[1],0,mid[1]);g.addColorStop(0,'#a99bb8');g.addColorStop(.5,'#7f7899');g.addColorStop(1,'rgba(120,115,145,0)');face([...spine,...ridgeR.slice().reverse()],g);
-  B.save();B.beginPath();B.moveTo(...ridgeL[0]);ridgeL.forEach(p=>B.lineTo(...p));spine.slice().reverse().forEach(p=>B.lineTo(...p));B.clip();scumble(B,r,W*.2,H*.1,W*.7,H*.62,['#fff0e2','#f7b8a2','#d98f86','#ffd9c4'],1400,W*.012,W*.004,1.1,.5);B.restore();
-  B.save();B.beginPath();B.moveTo(...spine[0]);spine.forEach(p=>B.lineTo(...p));ridgeR.slice().reverse().forEach(p=>B.lineTo(...p));B.clip();scumble(B,r,W*.5,H*.1,W,H*.62,['#c3b8d0','#8c84a6','#6c6688','#e9dbe6'],1100,W*.012,W*.004,2.1,.5);B.restore();
-  P.push({d:.12,c:b});
-  P.push({d:.12,f:(ctx,t)=>{const p=.5+.5*Math.sin(t*.25);const gg=ctx.createRadialGradient(top[0],top[1]+H*.05,0,top[0],top[1]+H*.05,W*.25);gg.addColorStop(0,`rgba(255,200,170,${.12+.12*p})`);gg.addColorStop(1,'rgba(255,200,170,0)');ctx.fillStyle=gg;ctx.fillRect(0,0,W,H*.5)}});
-  const m1=wisps(W*2,H,{seed:33,band:v=>sm(.5,.6,v)*(1-sm(.72,.82,v)),sx:6,sy:8,thr:.38,soft:.3,a:.85,col:'#f6d3c6',col2:'#c9a7ad'});P.push({d:.25,f:(ctx,t)=>{const o=(t*W*.01)%(W*2);ctx.drawImage(m1,-o,0);ctx.drawImage(m1,W*2-o,0)}});
-  const[c,C]=mk(W,H);ridge(C,W,H,H*.74,H*.12,4,'#5a5470',2.5,.8);const hg=C.createLinearGradient(0,H*.66,0,H);hg.addColorStop(0,'rgba(200,160,170,0)');hg.addColorStop(1,'rgba(200,160,170,.35)');C.globalCompositeOperation='source-atop';C.fillStyle=hg;C.fillRect(0,0,W,H);C.globalCompositeOperation='source-over';P.push({d:.35,c:c});
-  const m2=wisps(W*2,H,{seed:41,band:v=>sm(.7,.78,v)*(1-sm(.86,.95,v)),sx:5,sy:7,thr:.4,soft:.3,a:.8,col:'#efcfc6',col2:'#b896a3'});P.push({d:.5,f:(ctx,t)=>{const o=(t*W*.017+W*.7)%(W*2);ctx.drawImage(m2,-o,0);ctx.drawImage(m2,W*2-o,0)}});
-  const[d,Dc]=mk(W,H);ridge(Dc,W,H,H*.88,H*.06,7,'#2b302f',2);for(let i=0;i<70;i++){const x=r()*W;pine(Dc,r,x,H*.87+(fbm(x/W*2,3.5,7,5)-.5)*H*.06,H*(.04+r()*.05),'#252b29')}P.push({d:.6,c:d});
-  const[e,E]=mk(W,H);E.fillStyle='#14181a';E.beginPath();E.moveTo(0,H*.62);E.quadraticCurveTo(W*.25,H*.8,W*.42,H);E.lineTo(0,H);E.fill();
-  [[.06,.95,.55,-.01],[.16,.97,.66,.01],[.27,1,.42,-.02],[.02,.9,.3,0]].forEach(([x,y,h,l])=>pine(E,r,W*x,H*y,H*h,'#111517',l));
-  E.fillStyle='#1c1f20';E.beginPath();E.ellipse(W*.6,H*1.0,W*.16,H*.06,-.1,0,7);E.fill();scumble(E,r,W*.48,H*.95,W*.72,H,['#2c2a2a','#3d3533','#191b1c'],120,W*.02,W*.004,-.2,.6);
-  P.push({d:.85,c:e});return{plates:P,tone:'rgba(70,40,30,.08)'}},
-// 2 The storm
-(W,H)=>{const r=RNG(9),P=[],hz=.6;
-  const[a,A]=mk(W,H);sky(A,W,H,{seed:14,stops:[[0,'#14181a'],[.35,'#323835'],[.52,'#7f7d6a'],[.6,'#a19d83'],[.62,'#4b5552']],band:v=>v<hz?1-sm(.4,.6,v)*.7:0,sx:2.2,sy:3.4,thr:.34,soft:.3,lit:'#d4caa8',shade:'#191c1d',amt:.95,light:[.42,.5],glow:'#efe3bd',glowR:.28,glowA:.45,water:{hz,deep:'#0f1a19',dark:.75}});
-  A.strokeStyle='rgba(30,35,35,.08)';A.lineWidth=W*.003;for(let i=0;i<160;i++){const x=W*(.62+r()*.38),y=H*(.25+r()*.3);A.beginPath();A.moveTo(x,y);A.lineTo(x-W*.03,y+H*.12);A.stroke()}
-  P.push({d:.05,c:a});
-  P.push({d:.12,f:(ctx,t)=>{ship(ctx,W*.7+Math.sin(t*.3)*W*.002,hz*H+H*.002,H*.035,'#2a302f',RNG(4))}});
-  const wave=(seed,y,amp,cA,cB,foam,steep)=>{const[c,X]=mk(W,H);X.beginPath();X.moveTo(0,H);const pts=[];for(let x=0;x<=W;x+=W/260){const u=x/W,n=fbm(u*3,seed,seed,4)-.5,cr=Math.pow(Math.abs(Math.sin(u*Math.PI*steep+seed)),3);const yy=y+n*amp-cr*amp*.6;pts.push([x,yy]);X.lineTo(x,yy)}X.lineTo(W,H);X.closePath();
-    const g=X.createLinearGradient(0,y-amp,0,H);g.addColorStop(0,cA);g.addColorStop(.35,cB);g.addColorStop(1,'#071010');X.fillStyle=g;X.fill();X.save();X.clip();
-    scumble(X,RNG(seed),0,y-amp,W,H,[cA,cB,'#1d3a36','#3f6b63'],Math.round(W*.8),W*.03,W*.003,0,.5);
-    pts.forEach(([x,yy],i)=>{const cr=Math.pow(Math.abs(Math.sin(x/W*Math.PI*steep+seed)),3);if(cr>.5){X.strokeStyle=`rgba(225,232,220,${(cr-.5)*1.2})`;X.lineWidth=W*.004;X.beginPath();X.moveTo(x,yy+2);X.lineTo(x+W*.012,yy+H*.012*cr);X.stroke()}});X.restore();
-    const R2=RNG(seed+1);pts.forEach(([x,yy])=>{const cr=Math.pow(Math.abs(Math.sin(x/W*Math.PI*steep+seed)),3);if(cr>.75)for(let k=0;k<4;k++){X.fillStyle=`rgba(230,235,225,${R2()*.5})`;X.beginPath();X.arc(x+(R2()-.5)*W*.02,yy-R2()*foam,W*.002*(.5+R2()),0,7);X.fill()}});return c};
-  const w1=wave(2,H*.66,H*.05,'#4f7c70','#26443f',H*.03,5),w2=wave(5,H*.77,H*.13,'#5d8d7d','#1d3934',H*.06,3.2),w3=wave(8,H*.92,H*.17,'#45706a','#11201f',H*.09,2.2);
-  const[sh,SH]=mk(H*.5,H*.5);ship(SH,H*.25,H*.4,H*.32,'#1a1512',RNG(3));
-  P.push({d:.25,f:(ctx,t)=>ctx.drawImage(w1,Math.sin(t*.4)*W*.01,Math.sin(t*.9)*H*.006)});
-  P.push({d:.45,f:(ctx,t)=>{const dy=Math.sin(t*.7+1)*H*.014,dx=Math.sin(t*.35)*W*.012;ctx.save();ctx.translate(W*.5+dx,H*.72+dy);ctx.rotate(Math.sin(t*.7+.4)*.08);ctx.drawImage(sh,-H*.25,-H*.4);ctx.restore();ctx.drawImage(w2,dx,dy)}});
-  P.push({d:.8,f:(ctx,t)=>ctx.drawImage(w3,Math.sin(t*.5+2)*W*.015,Math.sin(t*.6+2)*H*.018)});
-  return{plates:P,tone:'rgba(40,40,20,.1)'}},
-// 3 Evening at the abbey
-(W,H)=>{const r=RNG(13),P=[],hz=.8;
-  const[a,A]=mk(W,H);sky(A,W,H,{seed:17,stops:[[0,'#5b7b93'],[.4,'#a8b9b4'],[.58,'#ead39e'],[.66,'#f1c481'],[.8,'#e6b778']],band:v=>sm(.03,.12,v)*(1-sm(.45,.58,v)),sx:3.4,sy:7,thr:.5,soft:.26,lit:'#fff1cf',shade:'#7d8287',amt:.85,light:[.18,.64],glow:'#ffe1a0',glowR:.32,glowA:.65,water:{hz,deep:'#2f3424',dark:.7}});P.push({d:.05,c:a});
-  const[b,B]=mk(W,H);ridge(B,W,H,H*.62,H*.16,2,'#8d96a4',2.2,.9);const hg=B.createLinearGradient(0,H*.5,0,H*.75);hg.addColorStop(0,'rgba(240,215,170,0)');hg.addColorStop(1,'rgba(240,215,170,.6)');B.globalCompositeOperation='source-atop';B.fillStyle=hg;B.fillRect(0,0,W,H);B.globalCompositeOperation='source-over';P.push({d:.1,c:b});
-  const[c,C]=mk(W,H);ridge(C,W,H,H*.72,H*.08,5,'#6a6e4e',3);C.fillStyle='#8a7d64';C.fillRect(W*.2,H*.62,W*.04,H*.06);C.fillRect(W*.25,H*.64,W*.05,H*.04);C.fillRect(W*.215,H*.6,W*.012,H*.03);
-  scumble(C,r,0,H*.68,W,H*.8,['#7b7d50','#5d6340','#8e8a58'],500,W*.02,W*.004,0,.4);C.clearRect(0,H*.8,W,H);P.push({d:.2,c:c});
-  const[d,Dd]=mk(W,H),cx=W*.56,base=H*.76;const st='#9e8c70',sd='#5c5142';
-  const spire=(x,w,h,hh)=>{Dd.fillStyle=sd;Dd.fillRect(x-w/2,base-h,w,h);Dd.fillStyle=st;Dd.fillRect(x-w/2,base-h,w*.45,h);Dd.fillStyle=sd;Dd.beginPath();Dd.moveTo(x-w/2,base-h);Dd.lineTo(x,base-h-hh);Dd.lineTo(x+w/2,base-h);Dd.fill();Dd.fillStyle=st;Dd.beginPath();Dd.moveTo(x-w/2,base-h);Dd.lineTo(x,base-h-hh);Dd.lineTo(x-w*.05,base-h);Dd.fill();
-    for(const s of[-1,1]){Dd.fillStyle=sd;Dd.beginPath();Dd.moveTo(x+s*w*.5,base-h);Dd.lineTo(x+s*w*.5,base-h-hh*.25);Dd.lineTo(x+s*w*.42,base-h);Dd.fill()}};
-  Dd.fillStyle=sd;Dd.fillRect(cx-W*.02,base-H*.2,W*.14,H*.2);Dd.beginPath();Dd.moveTo(cx-W*.02,base-H*.2);Dd.lineTo(cx+W*.05,base-H*.27);Dd.lineTo(cx+W*.12,base-H*.2);Dd.fill();
-  spire(cx-W*.04,W*.05,H*.26,H*.26);spire(cx-W*.1,W*.035,H*.2,H*.16);spire(cx+W*.15,W*.025,H*.22,H*.1);
-  const wins=[];for(let i=0;i<4;i++)wins.push([cx+W*(.0+i*.028),base-H*.15,W*.012,H*.07]);wins.push([cx-W*.045,base-H*.2,W*.02,H*.09]);
-  wins.forEach(([x,y,w,h])=>{Dd.fillStyle='#3a2a1a';Dd.beginPath();Dd.moveTo(x,y+h);Dd.lineTo(x,y+w/2);Dd.quadraticCurveTo(x+w/2,y-w/2,x+w,y+w/2);Dd.lineTo(x+w,y+h);Dd.fill()});
-  scumble(Dd,r,cx-W*.14,base-H*.3,cx+W*.17,base,['rgba(255,230,180,.5)','rgba(60,50,40,.5)'],120,W*.008,W*.002,-1.57,.2);
-  P.push({d:.3,c:d});
-  P.push({d:.3,f:(ctx,t)=>{wins.forEach(([x,y,w,h],i)=>{ctx.fillStyle=`rgba(255,170,70,${.55+.25*Math.sin(t*1.3+i*1.7)})`;ctx.beginPath();ctx.moveTo(x+w*.15,y+h*.95);ctx.lineTo(x+w*.15,y+w*.5);ctx.quadraticCurveTo(x+w/2,y-w*.2,x+w*.85,y+w*.5);ctx.lineTo(x+w*.85,y+h*.95);ctx.fill()})}});
-  const birds=Array.from({length:9},(_,i)=>[r(),.18+r()*.22,.6+r()*.8,r()*6]);
-  P.push({d:.35,f:(ctx,t)=>{ctx.strokeStyle='rgba(30,25,20,.8)';ctx.lineWidth=W*.0018;birds.forEach(([u,v,sp,ph])=>{const x=((u+t*.006*sp)%1.2-.1)*W,y=v*H+Math.sin(t*.5+ph)*H*.01;birdPath(ctx,x,y,W*.008,.6+.6*Math.sin(t*6*sp+ph))})}});
-  const[e,E]=mk(W,H);leafy(E,r,W*.95,H*.42,W*.42,H*.75,['#6b3a1c','#8a4b22','#a8672e','#4f2f17','#6b6a2e','#c07a35'],1400);leafy(E,r,W*.36,H*.66,W*.14,H*.18,['#4a5a2c','#3c4a26','#6b6a2e'],300);
-  E.strokeStyle='#2b1d12';E.lineWidth=W*.012;E.beginPath();E.moveTo(W*.86,H);E.quadraticCurveTo(W*.84,H*.7,W*.9,H*.45);E.stroke();
-  E.strokeStyle='#26301c';E.lineWidth=W*.007;E.beginPath();E.moveTo(W*.07,H);E.quadraticCurveTo(W*.05,H*.6,W*.09,H*.28);E.stroke();leafy(E,r,W*.11,H*.25,W*.26,H*.14,['#2e3a20','#3b4a28','#232c18','#4a5a2c'],420);leafy(E,r,W*.05,H*.42,W*.12,H*.1,['#2e3a20','#3b4a28'],160);P.push({d:.55,c:e});
-  P.push({d:.55,f:(ctx,t)=>{for(let i=0;i<16;i++){const x=W*(.32+((i*.137)%1)*.4),y=H*(hz+.01+(i%5)*.012);ctx.fillStyle=`rgba(255,230,170,${.35*Math.sin(t*1.5+i*2.4)**2})`;ctx.fillRect(x,y,W*.02,H*.002)}}});
-  const[f,F]=mk(W,H);ridge(F,W,H,H*.9,H*.05,9,'#40481f',2);scumble(F,r,0,H*.9,W,H,['#58602a','#2f3518','#776c2c','#4a5a26'],Math.round(W*.9),W*.015,W*.003,-1.4,.6);
-  [[.18,.9],[.24,.92]].forEach(([u,v])=>{F.fillStyle='#e8e0cc';F.beginPath();F.ellipse(W*u,H*v,W*.012,H*.008,0,0,7);F.fill();F.beginPath();F.ellipse(W*u+W*.011,H*v-H*.006,W*.004,H*.004,0,0,7);F.fill()});P.push({d:.8,c:f});
-  return{plates:P,tone:'rgba(90,60,10,.08)'}}];
-/* ---------- engine ---------- */
+const META={"harbour":{"w":1600,"h":896,"s":[["harbour_s1.webp",0.3456,0.24,0.2619,0.3817,0.09],["harbour_s3.webp",0.51,0.7344,0.3825,0.2656,0.729]]},"peak":{"w":1024,"h":1280,"s":[["peak_s1.webp",0.2012,0.1,0.6777,0.3617,0.098],["peak_s3.webp",0.0,0.0,0.5273,1.0,0.988],["peak_s4.webp",0.4668,0.5797,0.5332,0.4203,0.992]]},"storm":{"w":1536,"h":1024,"s":[["storm_s1.webp",0.3633,0.0391,0.584,0.3242,0.0],["storm_s2.webp",0.4987,0.2754,0.1784,0.1533,0.0],["storm_s4.webp",0.5514,0.1152,0.2617,0.542,0.192]]},"abbey":{"w":1536,"h":1024,"s":[["abbey_s1.webp",0.7422,0.6914,0.1367,0.1475,0.588],["abbey_s2.webp",0.1107,0.0498,0.3776,0.5283,0.212],["abbey_s3.webp",0.2988,0.5947,0.1003,0.3398,0.561]]},"madonna":{"w":1024,"h":1280,"s":[["madonna_s1.webp",0.5898,0.0477,0.3516,0.1492,0.11],["madonna_s3.webp",0.0,0.1148,0.7656,0.8852,0.278]]}};
+/* per painting: depth strength, focus depth, ripple bands [y0,y1,amp,freq,speed], per-layer depth and motion */
+const CFG={
+ harbour:{S:.028,focus:.35,warps:[[.62,1,.0022,160,1.3],[0,.5,.0016,9,.25]],sp:{harbour_s1:{d:.3,m:'bob',a:.5},harbour_s3:{d:.8,m:'bob',a:1.4}}},
+ peak:{S:.03,focus:.4,warps:[[.35,.78,.0045,7,.3],[0,.3,.0016,8,.2]],sp:{peak_s1:{d:.1,m:'glow',a:1},peak_s3:{d:.92,m:'sway',a:.6,o:'0% 100%'},peak_s4:{d:.95,m:'still'}}},
+ storm:{S:.03,focus:.35,warps:[[.42,1,.0045,38,1.4],[0,.42,.002,7,.3]],sp:{storm_s1:{d:.12,m:'drift',a:1},storm_s2:{d:.03,m:'glow',a:1.4},storm_s4:{d:.35,m:'roll',a:1.6}}},
+ abbey:{S:.028,focus:.4,warps:[[0,.32,.0016,8,.22]],sp:{abbey_s1:{d:.7,m:'nod',a:1,o:'60% 100%'},abbey_s2:{d:.25,m:'still'},abbey_s3:{d:.65,m:'ride',a:1}}},
+ madonna:{S:.026,focus:.35,warps:[[0,.42,.0016,8,.22]],sp:{madonna_s1:{d:.35,m:'fly',a:1},madonna_s3:{d:.92,m:'breathe',a:1,o:'50% 100%'}}}};
+const A='art/';
 let still=matchMedia('(prefers-reduced-motion: reduce)').matches;
-class Stage{constructor(cv,fn,opt={}){this.cv=cv;this.fn=fn;this.opt=opt;this.px=0;this.py=0;this.tx=0;this.ty=0;this.vis=false;this.ctx=cv.getContext('2d');
-  this.ro=new ResizeObserver(()=>{clearTimeout(this.rt);this.rt=setTimeout(()=>this.build(),this.built?200:0)});this.ro.observe(cv);
-  const host=opt.host||cv;host.addEventListener('pointermove',e=>{const b=cv.getBoundingClientRect();this.tx=((e.clientX-b.left)/b.width-.5)*2;this.ty=((e.clientY-b.top)/b.height-.5)*2});host.addEventListener('pointerleave',()=>{this.tx=0;this.ty=0});
-  this.io=new IntersectionObserver(es=>{this.vis=es[0].isIntersecting});this.io.observe(cv)}
- build(){const b=this.cv.getBoundingClientRect();if(b.width<2)return;const dpr=Math.min(devicePixelRatio||1,1.5),w=Math.round(b.width*dpr),h=Math.round(b.height*dpr);
-  if(this.built&&Math.abs(w-this.w)<4&&Math.abs(h-this.h)<4)return;this.cv.width=w;this.cv.height=h;this.w=w;this.h=h;this.m=Math.round(Math.max(w,h)*.04);
-  const W=w+2*this.m,H=h+2*this.m,s=this.fn(W,H);this.plates=s.plates;this.over=varnish(w,h,7,s.tone);this.built=true;this.draw(performance.now()/1000)}
- draw(t){if(!this.built)return;const c=this.ctx,m=this.m;let ax=this.px,ay=this.py;
-  if(!still){ax+=Math.sin(t*.13)*.25;ay+=Math.cos(t*.11)*.15}if(this.opt.scroll)ay+=this.opt.scroll()*1.2;
-  const tt=still?20:t;c.clearRect(0,0,this.w,this.h);
-  for(const p of this.plates){const ox=-m-ax*p.d*m,oy=-m-ay*p.d*m;c.save();c.translate(ox,oy);if(p.c)c.drawImage(p.c,0,0);else p.f(c,tt,this.w+2*m,this.h+2*m);c.restore()}
-  c.globalCompositeOperation='multiply';c.drawImage(this.over,0,0);c.globalCompositeOperation='source-over'}
- tick(t){this.px+=(this.tx-this.px)*.05;this.py+=(this.ty-this.py)*.05;if(this.vis)this.draw(t)}}
-const hero=document.getElementById('hero');
-const stages=[new Stage(document.getElementById('c0'),SCENES[0],{host:hero,scroll:()=>Math.min(1,scrollY/innerHeight)})];
-for(let i=1;i<4;i++)stages.push(new Stage(document.getElementById('c'+i),SCENES[i]));
-const loop=now=>{const t=now/1000;stages.forEach(s=>s.tick(t));requestAnimationFrame(loop)};requestAnimationFrame(loop);
-const btn=document.getElementById('still');const setBtn=()=>{btn.textContent=still?'Play motion':'Pause motion';btn.setAttribute('aria-pressed',still)};setBtn();
-btn.onclick=()=>{still=!still;setBtn()};
+const VS='attribute vec2 p;varying vec2 uv;void main(){uv=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0.,1.);}';
+const FS='precision mediump float;uniform sampler2D img,dep;uniform vec2 m;uniform float t,S,F;uniform vec4 w[3];uniform float ws[3];varying vec2 uv;void main(){vec2 u=uv;float d=texture2D(dep,u).r;u-=m*(d-F)*S;for(int i=0;i<3;i++){vec4 a=w[i];float k=smoothstep(a.x,a.x+.04,u.y)*(1.-smoothstep(a.y-.04,a.y,u.y));float g=a.z*(.4+u.y);u.x+=k*g*sin(u.y*a.w+t*ws[i]);u.y+=k*g*.6*sin(u.x*a.w*.6+t*ws[i]*.8+u.y*17.);}gl_FragColor=texture2D(img,clamp(u,.001,.999));}';
+const loadImg=src=>new Promise((res,rej)=>{const i=new Image();i.decoding='async';i.onload=()=>res(i);i.onerror=rej;i.src=src});
+class View{constructor(el){this.el=el;this.k=el.dataset.k;this.M=META[this.k];this.C=CFG[this.k];this.cover=el.dataset.fit=='cover';this.mx=0;this.my=0;this.tx=0;this.ty=0;this.vis=false;this.W=1;this.H=1;
+  if(!this.cover)el.style.aspectRatio=this.M.w+'/'+this.M.h;
+  this.st=document.createElement('div');this.st.className='stage';el.prepend(this.st);
+  el.addEventListener('pointermove',e=>{const b=el.getBoundingClientRect();this.tx=((e.clientX-b.left)/b.width-.5)*2;this.ty=((e.clientY-b.top)/b.height-.5)*2});
+  el.addEventListener('pointerleave',()=>{this.tx=0;this.ty=0});
+  this.io=new IntersectionObserver(es=>{this.vis=es[0].isIntersecting},{rootMargin:'100px'});this.io.observe(el);
+  this.ro=new ResizeObserver(()=>this.fit());this.ro.observe(el);this.load()}
+ fit(){const b=this.el.getBoundingClientRect(),ar=this.M.w/this.M.h,over=1.07;let w=b.width,h=w/ar;if(this.cover&&h<b.height){h=b.height;w=h*ar}w*=over;h*=over;this.W=w;this.H=h;this.st.style.width=w+'px';this.st.style.height=h+'px';
+  if(this.cv&&this.gl){const dpr=Math.min(devicePixelRatio||1,2);this.cv.width=Math.round(w*dpr);this.cv.height=Math.round(h*dpr);this.gl.viewport(0,0,this.cv.width,this.cv.height)}}
+ async load(){try{
+  const [bg,dp,...sp]=await Promise.all([loadImg(A+this.k+'_bg.jpg'),loadImg(A+this.k+'_depth.jpg'),...this.M.s.map(s=>loadImg(A+s[0]))]);
+  this.cv=document.createElement('canvas');this.st.appendChild(this.cv);const gl=this.cv.getContext('webgl',{antialias:false});
+  if(gl){this.gl=gl;const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);return o},pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,VS));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(pr);gl.useProgram(pr);
+   const bu=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,bu);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);const loc=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+   const tex=(im,u)=>{const t=gl.createTexture();gl.activeTexture(gl.TEXTURE0+u);gl.bindTexture(gl.TEXTURE_2D,t);[gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T].forEach(q=>gl.texParameteri(gl.TEXTURE_2D,q,gl.CLAMP_TO_EDGE));gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,im)};
+   tex(bg,0);tex(dp,1);const U=n=>gl.getUniformLocation(pr,n);gl.uniform1i(U('img'),0);gl.uniform1i(U('dep'),1);gl.uniform1f(U('S'),this.C.S);gl.uniform1f(U('F'),this.C.focus);
+   const ws=[0,0,0],wv=new Float32Array(12);this.C.warps.forEach((a,i)=>{wv.set(a.slice(0,4),i*4);ws[i]=a[4]});gl.uniform4fv(U('w'),wv);gl.uniform1fv(U('ws'),new Float32Array(ws));this.uM=U('m');this.uT=U('t')}
+  else{this.cv.remove();this.cv=null;bg.className='bg';bg.alt='';this.st.appendChild(bg)}
+  this.sp=this.M.s.map((s,i)=>{const im=sp[i],c=this.C.sp[s[0].replace('.webp','')]||{};im.className='sp';im.alt='';Object.assign(im.style,{left:s[1]*100+'%',top:s[2]*100+'%',width:s[3]*100+'%',height:s[4]*100+'%',transformOrigin:c.o||'50% 60%'});this.st.appendChild(im);return{im,d:c.d??s[5],m:c.m||'still',a:c.a||1,ph:i*1.7}});
+  this.fit();this.el.classList.add('ready');this.ok=true}catch(e){this.el.querySelector('.load').textContent='This painting could not load.'}}
+ tick(t){if(!this.ok)return;this.mx+=(this.tx-this.mx)*.06;this.my+=(this.ty-this.my)*.06;if(!this.vis)return;
+  let ax=this.mx,ay=this.my;if(!still){ax+=Math.sin(t*.13)*.22;ay+=Math.cos(t*.1)*.12}if(this.cover)ay+=Math.min(1,scrollY/innerHeight)*.8;
+  const T=still?0:t;
+  if(this.gl){const gl=this.gl;gl.uniform2f(this.uM,ax,ay);gl.uniform1f(this.uT,T);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)}
+  for(const s of this.sp){const k=(s.d-this.C.focus)*this.C.S;let x=ax*k*this.W,y=ay*k*this.H,r=0,sc=1,op=1;const p=T+s.ph,a=s.a;
+   switch(s.m){case'bob':y+=Math.sin(p*.9)*this.H*.0035*a;r=Math.sin(p*.7)*.6*a;break;
+    case'roll':y+=Math.sin(p*.8)*this.H*.008*a;x+=Math.sin(p*.4)*this.W*.004*a;r=Math.sin(p*.8+.6)*2.2*a;break;
+    case'sway':r=Math.sin(p*.6)*.5*a+Math.sin(p*1.7)*.15*a;break;
+    case'drift':x+=Math.sin(p*.07)*this.W*.03*a;y+=Math.sin(p*.11)*this.H*.004;break;
+    case'glow':op=.82+.18*Math.sin(p*.5)*Math.min(1,a);sc=1+.006*Math.sin(p*.5);break;
+    case'nod':r=Math.max(0,Math.sin(p*.35))**6*-3*a;break;
+    case'ride':x+=Math.sin(p*.15)*this.W*.006*a;y+=Math.abs(Math.sin(p*2.2))*-this.H*.002*a;break;
+    case'fly':x+=Math.sin(p*.23)*this.W*.012*a;y+=Math.sin(p*.5)*this.H*.012*a;r=Math.sin(p*.5+1)*3*a;break;
+    case'breathe':sc=1+.004*Math.sin(p*.55);break}
+   s.im.style.transform=`translate(${x.toFixed(2)}px,${y.toFixed(2)}px) rotate(${r.toFixed(3)}deg) scale(${sc.toFixed(4)})`;if(s.m=='glow')s.im.style.opacity=op.toFixed(3)}}}
+const views=[...document.querySelectorAll('.view[data-k]')].map(el=>new View(el));
+const loop=n=>{const t=n/1000;views.forEach(v=>v.tick(t));requestAnimationFrame(loop)};requestAnimationFrame(loop);
+const btn=document.getElementById('still'),setB=()=>{btn.textContent=still?'Play motion':'Pause motion';btn.setAttribute('aria-pressed',still)};setB();btn.onclick=()=>{still=!still;setB()};
 }
 </script>
 </body>
